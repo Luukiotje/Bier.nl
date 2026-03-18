@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bier.nl — Dé plek voor bierliefhebbers</title>
+<meta name="description" content="Ontdek de beste bieraanbiedingen, eerlijke reviews, bierfestivals en meer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;0,9..144,900;1,9..144,400;1,9..144,700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --white:#fefcf9;--cream:#f8f3eb;--cream2:#f0e8da;
+  --sand:#e5d9c3;--amber:#e8762a;--amber-light:#f59e4f;
+  --amber-dark:#c75f1a;--beer:#d4980b;--beer-light:#edb830;
+  --navy:#1a1f3a;--navy-light:#2a3154;--charcoal:#2c2c2c;
+  --text:#3a3632;--text-light:#7a756d;--text-lighter:#a9a29a;
+  --font-h:'Fraunces',Georgia,serif;
+  --font-b:'Sora','Helvetica Neue',sans-serif;
+  --max-w:1260px;--r:14px;--r-lg:24px;
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font-b);background:var(--white);color:var(--text);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--amber);text-decoration:none;transition:color .2s}
+a:hover{color:var(--amber-dark)}
+h1,h2,h3,h4{font-family:var(--font-h);color:var(--navy);line-height:1.1;font-weight:800}
+h1{font-size:clamp(2.8rem,6vw,5.5rem);letter-spacing:-.03em}
+h2{font-size:clamp(1.8rem,4vw,3.2rem);letter-spacing:-.02em}
+h3{font-size:clamp(1.1rem,2vw,1.5rem)}
+p{margin-bottom:1rem}
+.container{width:100%;max-width:var(--max-w);margin:0 auto;padding:0 1.5rem}
+.page{display:none}.page.active{display:block}
+
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.85rem 2.2rem;font-family:var(--font-b);font-size:.78rem;
+  font-weight:600;letter-spacing:.5px;border-radius:60px;cursor:pointer;
+  transition:all .3s var(--ease);border:2px solid transparent;text-decoration:none;
+}
+.btn-amber{background:var(--amber);color:#fff;border-color:var(--amber)}
+.btn-amber:hover{background:var(--amber-dark);color:#fff;transform:translateY(-3px);box-shadow:0 12px 35px rgba(232,118,42,.3)}
+.btn-outline{background:transparent;color:var(--navy);border-color:var(--navy)}
+.btn-outline:hover{background:var(--navy);color:#fff;transform:translateY(-3px)}
+.btn-white{background:#fff;color:var(--navy);border-color:#fff}
+.btn-white:hover{background:var(--cream);transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.btn-sm{padding:.6rem 1.5rem;font-size:.72rem}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1rem 0;transition:all .35s var(--ease)}
+.nav.solid{background:rgba(254,252,249,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:.65rem 0;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.nav .container{display:flex;justify-content:space-between;align-items:center}
+.nav-logo{display:flex;align-items:center;gap:.5rem;text-decoration:none}
+.nav-logo .dot{width:10px;height:10px;border-radius:50%;background:var(--amber);display:inline-block;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.3);opacity:.7}}
+.nav-logo span{font-family:var(--font-h);font-size:1.6rem;font-weight:900;color:var(--navy);letter-spacing:-.02em}
+.nav-logo em{font-style:normal;color:var(--amber)}
+.nav-links{display:flex;list-style:none;gap:.2rem;align-items:center}
+.nav-links a{color:var(--text);font-size:.75rem;font-weight:500;letter-spacing:.5px;padding:.5rem .85rem;border-radius:8px;transition:all .2s;cursor:pointer}
+.nav-links a:hover,.nav-links a.on{color:var(--amber);background:rgba(232,118,42,.06)}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.burger i{width:22px;height:2px;background:var(--navy);border-radius:2px;transition:all .25s}
+@media(max-width:900px){
+  .burger{display:flex}
+  .nav-links{position:fixed;top:0;right:-100%;width:280px;height:100vh;background:var(--white);flex-direction:column;padding:5rem 2rem;gap:.3rem;transition:right .35s var(--ease);box-shadow:-8px 0 40px rgba(0,0,0,.08)}
+  .nav-links.open{right:0}
+  .nav-links a{font-size:.9rem;padding:.75rem 1rem;width:100%}
+  .burger.open i:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+  .burger.open i:nth-child(2){opacity:0}
+  .burger.open i:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+}
+
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden}
+.hero-img{position:absolute;inset:0;z-index:0}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.hero-img::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(26,31,58,.85) 0%,rgba(26,31,58,.3) 40%,rgba(0,0,0,.05) 100%)}
+.hero-content{position:relative;z-index:1;padding:0 0 5rem;max-width:750px}
+.hero-content .pill{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.15);backdrop-filter:blur(10px);padding:.5rem 1.2rem;border-radius:50px;font-size:.7rem;font-weight:600;color:#fff;letter-spacing:1px;text-transform:uppercase;margin-bottom:1.5rem}
+.hero-content .pill .pdot{width:6px;height:6px;border-radius:50%;background:var(--amber);animation:pulse 2s infinite}
+.hero-content h1{color:#fff;margin-bottom:1.2rem}
+.hero-content h1 .accent{color:var(--amber-light);font-style:italic}
+.hero-content p{color:rgba(255,255,255,.75);font-size:1.1rem;line-height:1.8;margin-bottom:2rem;max-width:560px}
+.hero-btns{display:flex;gap:.75rem;flex-wrap:wrap}
+@media(max-width:600px){.hero{min-height:90vh}.hero-content{padding-bottom:3rem}}
+
+.marquee{background:var(--amber);color:#fff;padding:.7rem 0;overflow:hidden;font-family:var(--font-h);font-size:.95rem;font-weight:700;letter-spacing:.5px;white-space:nowrap}
+.marquee-inner{display:inline-flex;animation:mscroll 25s linear infinite}
+.marquee-inner span{padding:0 2.5rem}
+@keyframes mscroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+.photo-mosaic{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin:0}
+.photo-mosaic img{width:100%;height:280px;object-fit:cover;transition:transform .5s var(--ease)}
+.photo-mosaic img:hover{transform:scale(1.03)}
+@media(max-width:700px){.photo-mosaic{grid-template-columns:1fr 1fr}.photo-mosaic img{height:180px}}
+
+.section{padding:5rem 0}
+.section-cream{background:var(--cream)}
+.section-navy{background:var(--navy);color:#fff}
+.section-navy h2,.section-navy h3{color:#fff}
+.section-navy p{color:rgba(255,255,255,.7)}
+
+.sec-head{text-align:center;margin-bottom:3.5rem}
+.sec-head .tag{display:inline-block;font-size:.65rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--amber);margin-bottom:.75rem;padding:.35rem 1rem;background:rgba(232,118,42,.08);border-radius:50px}
+.sec-head h2{margin-bottom:.6rem}
+.sec-head p{color:var(--text-light);font-size:1rem;max-width:540px;margin:.5rem auto 0}
+
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:1.5rem}
+.feat{background:#fff;border-radius:var(--r-lg);padding:2.2rem 1.8rem;transition:all .35s var(--ease);border:1px solid rgba(0,0,0,.04);position:relative;overflow:hidden}
+.feat:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,.08)}
+.feat .emoji{font-size:2.5rem;margin-bottom:1rem;display:block}
+.feat h3{margin-bottom:.5rem;color:var(--navy)}
+.feat p{color:var(--text-light);font-size:.9rem;margin:0;line-height:1.7}
+.feat::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--amber),var(--beer-light));transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.feat:hover::after{transform:scaleX(1)}
+
+.steps-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;counter-reset:s}
+.step-item{counter-increment:s;text-align:center;padding:1rem}
+.step-item::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;margin:0 auto 1rem;background:var(--amber);color:#fff;font-family:var(--font-h);font-size:1.4rem;font-weight:800}
+.step-item h3{margin-bottom:.4rem}
+.step-item p{color:var(--text-light);font-size:.88rem;margin:0}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:520px}
+.split-photo{overflow:hidden;position:relative}
+.split-photo img{width:100%;height:100%;object-fit:cover;min-height:400px;transition:transform .7s var(--ease)}
+.split-photo:hover img{transform:scale(1.04)}
+.split-text{display:flex;align-items:center;padding:3.5rem 4rem}
+.split-text-inner{max-width:480px}
+.split-text .tag{display:inline-block;font-size:.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--amber);margin-bottom:1rem}
+.split-text h2{margin-bottom:.8rem}
+.split-text p{color:var(--text-light);line-height:1.85;margin-bottom:1.2rem}
+.checks{list-style:none;margin-bottom:1.5rem}
+.checks li{padding:.3rem 0 .3rem 1.5rem;position:relative;font-size:.9rem;color:var(--text)}
+.checks li::before{content:'→';position:absolute;left:0;color:var(--amber);font-weight:700}
+@media(max-width:800px){.split{grid-template-columns:1fr}.split-text{padding:2.5rem 1.5rem}.split-photo img{min-height:300px;max-height:360px}}
+
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.5rem}
+.blog-card{background:#fff;border-radius:var(--r-lg);overflow:hidden;transition:all .35s var(--ease);cursor:pointer;border:1px solid rgba(0,0,0,.04)}
+.blog-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,.1)}
+.blog-card-img{height:220px;overflow:hidden}
+.blog-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.blog-card:hover .blog-card-img img{transform:scale(1.07)}
+.blog-card-body{padding:1.5rem}
+.blog-card-body .tag{display:inline-block;font-size:.58rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--amber);margin-bottom:.6rem;padding:.2rem .65rem;background:rgba(232,118,42,.08);border-radius:50px}
+.blog-card-body h3{margin-bottom:.4rem;line-height:1.3;color:var(--navy)}
+.blog-card-body p{color:var(--text-light);font-size:.88rem;line-height:1.6;margin-bottom:.4rem}
+.blog-card-meta{font-size:.7rem;color:var(--text-lighter);display:flex;gap:.5rem}
+
+.nl-box{background:var(--navy);border-radius:var(--r-lg);padding:3.5rem;display:flex;align-items:center;gap:3rem;overflow:hidden;position:relative}
+.nl-box::before{content:'🍺';position:absolute;right:-20px;top:-20px;font-size:10rem;opacity:.06;transform:rotate(-15deg);pointer-events:none}
+.nl-box .left{flex:1}
+.nl-box h2{color:#fff;margin-bottom:.5rem}
+.nl-box p{color:rgba(255,255,255,.6);margin:0}
+.nl-box .right{flex:1}
+.nl-form{display:flex;gap:.5rem}
+.nl-form input{flex:1;padding:.85rem 1.2rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:50px;color:#fff;font-family:var(--font-b);font-size:.88rem;outline:none}
+.nl-form input::placeholder{color:rgba(255,255,255,.4)}
+.nl-form input:focus{border-color:var(--amber)}
+@media(max-width:700px){.nl-box{flex-direction:column;gap:1.5rem;padding:2.5rem 1.5rem;text-align:center}.nl-form{flex-direction:column}}
+
+.faq-list{max-width:720px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--sand)}
+.faq-q{width:100%;background:none;border:none;padding:1.3rem 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-family:var(--font-h);font-size:1.1rem;font-weight:600;color:var(--navy);text-align:left}
+.faq-q:hover{color:var(--amber)}
+.faq-q .arr{font-size:1.2rem;color:var(--amber);transition:transform .25s;font-style:normal}
+.faq-item.open .faq-q .arr{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s var(--ease)}
+.faq-item.open .faq-a{max-height:250px;padding-bottom:1rem}
+.faq-a p{color:var(--text-light);font-size:.92rem;margin:0}
+
+.contact-form{max-width:560px;margin:0 auto}
+.fg{margin-bottom:1rem}
+.fg label{display:block;font-size:.7rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--text-light);margin-bottom:.3rem}
+.fg input,.fg textarea{width:100%;padding:.85rem 1.1rem;background:var(--cream);border:1px solid var(--sand);border-radius:var(--r);color:var(--navy);font-family:var(--font-b);font-size:.92rem;outline:none;transition:border-color .2s}
+.fg input:focus,.fg textarea:focus{border-color:var(--amber)}
+.fg textarea{min-height:140px;resize:vertical}
+
+.footer{background:var(--navy);color:rgba(255,255,255,.7);padding:4rem 0 1.5rem}
+.footer h2,.footer h3,.footer h4{color:#fff}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.ft-brand p{color:rgba(255,255,255,.5);font-size:.88rem;margin-top:.6rem;line-height:1.7}
+.ft-col h4{font-family:var(--font-b);font-size:.65rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--amber);margin-bottom:.8rem}
+.ft-col ul{list-style:none}
+.ft-col li{margin-bottom:.35rem}
+.ft-col a{color:rgba(255,255,255,.5);font-size:.88rem;transition:color .2s;cursor:pointer}
+.ft-col a:hover{color:var(--amber)}
+.ft-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:1.2rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
+.ft-bottom p{font-size:.75rem;color:rgba(255,255,255,.35);margin:0}
+@media(max-width:800px){.ft-grid{grid-template-columns:1fr 1fr;gap:2rem}}
+@media(max-width:500px){.ft-grid{grid-template-columns:1fr}}
+
+.page-hero{padding:140px 0 4rem;text-align:center;background:linear-gradient(180deg,var(--cream) 0%,var(--white) 100%)}
+.page-hero h1{margin-bottom:.5rem;font-size:clamp(2rem,4.5vw,3.8rem)}
+.page-hero p{color:var(--text-light);font-size:1.05rem;max-width:520px;margin:0 auto}
+
+.art-hero{padding:120px 0 2rem;text-align:center}
+.art-hero .tag{display:inline-block;font-size:.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--amber);margin-bottom:.75rem;padding:.25rem .7rem;background:rgba(232,118,42,.08);border-radius:50px}
+.art-hero h1{max-width:760px;margin:0 auto .5rem;font-size:clamp(1.8rem,4vw,2.8rem)}
+.art-meta{color:var(--text-light);font-size:.82rem}
+.art-img{max-width:880px;margin:1.5rem auto 3rem;border-radius:var(--r-lg);overflow:hidden}
+.art-img img{width:100%;height:420px;object-fit:cover}
+.art-body{max-width:700px;margin:0 auto;padding-bottom:4rem}
+.art-body p{font-size:1.02rem;line-height:1.9;margin-bottom:1.4rem;color:var(--text)}
+.art-body h2{margin-top:2.5rem;margin-bottom:.75rem;font-size:1.6rem;color:var(--navy)}
+.art-body h3{margin-top:1.5rem;margin-bottom:.4rem;color:var(--navy)}
+.art-body blockquote{border-left:4px solid var(--amber);padding:1.2rem 1.5rem;margin:1.5rem 0;background:var(--cream);border-radius:0 var(--r) var(--r) 0;font-family:var(--font-h);font-size:1.15rem;font-style:italic;color:var(--navy)}
+.art-body ul{padding-left:1.4rem;margin-bottom:1.4rem}
+.art-body li{margin-bottom:.4rem;line-height:1.7}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.vis{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.35s}
+
+.cta-banner{position:relative;padding:5rem 0;overflow:hidden;text-align:center}
+.cta-banner .bg{position:absolute;inset:0;z-index:0}
+.cta-banner .bg img{width:100%;height:100%;object-fit:cover}
+.cta-banner .bg::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(232,118,42,.85) 0%,rgba(212,152,11,.8) 100%)}
+.cta-banner .inner{position:relative;z-index:1}
+.cta-banner h2{color:#fff;margin-bottom:.5rem}
+.cta-banner p{color:rgba(255,255,255,.85);margin-bottom:1.5rem;font-size:1.05rem}
+
+.stats-row{display:flex;justify-content:center;gap:3.5rem;flex-wrap:wrap;padding:1.5rem 0}
+.stat{text-align:center}
+.stat .num{font-family:var(--font-h);font-size:clamp(2.2rem,4vw,3.5rem);font-weight:900;color:var(--amber-light);line-height:1}
+.stat .lab{font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:.2rem}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="navbar">
+  <div class="container">
+    <a class="nav-logo" href="#" onclick="go('home');return false">
+      <span class="dot"></span>
+      <span>bier<em>.nl</em></span>
+    </a>
+    <ul class="nav-links" id="navMenu">
+      <li><a onclick="go('home')" class="on" data-p="home">Home</a></li>
+      <li><a onclick="to('deals')">Aanbiedingen</a></li>
+      <li><a onclick="to('events')">Festivals</a></li>
+      <li><a onclick="to('reviews')">Reviews</a></li>
+      <li><a onclick="go('blog')" data-p="blog">Blog</a></li>
+      <li><a onclick="to('about')">Over Ons</a></li>
+      <li><a onclick="to('contact')">Contact</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button>
+  </div>
+</nav>
+
+<div class="page active" id="page-home">
+
+<section class="hero">
+  <div class="hero-img">
+    <img src="https://images.unsplash.com/photo-1436076863939-06870fe779c2?w=1920&q=80" alt="Bier proost golden hour">
+  </div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="pill"><span class="pdot"></span> Nu live — 500+ aanbiedingen</div>
+      <h1>Proost op<br><span class="accent">betere deals</span></h1>
+      <p>Bier.nl is dé plek voor bierliefhebbers. De scherpste aanbiedingen, eerlijke reviews, de vetste festivals — alles op één plek. Gratis, altijd.</p>
+      <div class="hero-btns">
+        <a class="btn btn-amber" onclick="to('deals')">Bekijk deals 🍺</a>
+        <a class="btn btn-white" onclick="to('how')">Hoe werkt het?</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee"><div class="marquee-inner">
+  <span>🍺 Dagelijks nieuwe aanbiedingen</span><span>⭐ Eerlijke reviews door experts</span><span>🎪 Bierfestivals door heel NL</span><span>🤝 100% gratis platform</span><span>🍻 25.000+ bierliefhebbers</span><span>📦 De beste webshops vergeleken</span>
+  <span>🍺 Dagelijks nieuwe aanbiedingen</span><span>⭐ Eerlijke reviews door experts</span><span>🎪 Bierfestivals door heel NL</span><span>🤝 100% gratis platform</span><span>🍻 25.000+ bierliefhebbers</span><span>📦 De beste webshops vergeleken</span>
+</div></div>
+
+<div class="photo-mosaic">
+  <img src="https://images.unsplash.com/photo-1504544750208-dc0358e63f7f?w=600&q=80" alt="Bier tappen bar">
+  <img src="https://images.unsplash.com/photo-1535958636474-b021ee887b13?w=600&q=80" alt="Bier inschenken">
+  <img src="https://images.unsplash.com/photo-1523567830207-96731740fa71?w=600&q=80" alt="Craft beer flight">
+</div>
+
+<section class="section" id="about">
+  <div class="container">
+    <div class="sec-head reveal"><span class="tag">Wat we doen</span><h2>Alles over bier.<br>Op één plek.</h2><p>Van scherpe deals tot eerlijke reviews en de vetste festivals — Bier.nl brengt het samen voor jou.</p></div>
+    <div class="feat-grid">
+      <div class="feat reveal d1"><span class="emoji">🍺</span><h3>Aanbiedingen</h3><p>Dagelijks de scherpste bierdeals van betrouwbare webshops. Via onze affiliate-links bestel je met korting.</p></div>
+      <div class="feat reveal d2"><span class="emoji">🎪</span><h3>Festivals & Events</h3><p>Nooit meer een bierfestival missen. Proeverijen, tap takeovers en brouwerijfeesten door heel Nederland.</p></div>
+      <div class="feat reveal d3"><span class="emoji">⭐</span><h3>Eerlijke Reviews</h3><p>Onze redactie beoordeelt bieren op smaak, geur, balans en originaliteit. Eerlijk en onafhankelijk.</p></div>
+      <div class="feat reveal d4"><span class="emoji">🤝</span><h3>Community</h3><p>We werken met brouwers, festivals en influencers. Samen tillen we de bierbeleving naar een hoger niveau.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-cream" id="how">
+  <div class="container">
+    <div class="sec-head reveal"><span class="tag">Hoe werkt het</span><h2>Slim bier scoren<br>in 4 stappen</h2><p>Wij vergelijken, jij profiteert. Je koopt niet bij ons maar via onze betrouwbare partners.</p></div>
+    <div class="steps-row reveal">
+      <div class="step-item"><h3>Wij zoeken</h3><p>Elke dag doorzoeken we tientallen webshops om de allerbeste bierdeals te vinden.</p></div>
+      <div class="step-item"><h3>Jij vergelijkt</h3><p>Alle deals overzichtelijk bij elkaar. Filter op stijl, prijs of merk.</p></div>
+      <div class="step-item"><h3>Je bestelt</h3><p>Via onze link ga je direct naar de webshop. Jij betaalt de scherpe prijs.</p></div>
+      <div class="step-item"><h3>Proost! 🍻</h3><p>Voordelig bier, blije webshop, en wij houden dit platform gratis. Win-win-win.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="deals">
+  <div class="split">
+    <div class="split-photo"><img src="https://images.unsplash.com/photo-1518099074172-2e47ee6cfdc0?w=900&q=80" alt="Craft bier op rij"></div>
+    <div class="split-text"><div class="split-text-inner reveal">
+      <span class="tag">Aanbiedingen</span><h2>De beste<br>bierdeals van NL</h2>
+      <p>Van speciaalbier tot pils, van IPA tot tripel — wij vinden de scherpste prijzen bij betrouwbare webshops.</p>
+      <ul class="checks"><li>Dagelijks verse aanbiedingen</li><li>Exclusieve Bier.nl-deals</li><li>Eerlijk: geen gesponsorde voorkeuren</li></ul>
+      <a class="btn btn-amber">Bekijk aanbiedingen →</a>
+    </div></div>
+  </div>
+</section>
+
+<section id="events">
+  <div class="split" style="direction:rtl">
+    <div class="split-photo" style="direction:ltr"><img src="https://images.unsplash.com/photo-1528823872057-9c018a7a7553?w=900&q=80" alt="Bierfestival sfeer"></div>
+    <div class="split-text" style="direction:ltr"><div class="split-text-inner reveal">
+      <span class="tag">Evenementen</span><h2>Festivals &<br>bierfestivals</h2>
+      <p>Er gaat niets boven bier drinken in goed gezelschap. Wij brengen de tofste bierfestivals en tap takeovers samen.</p>
+      <ul class="checks"><li>Complete evenementenkalender</li><li>Filter op regio en datum</li><li>Nooit meer een event missen</li></ul>
+      <a class="btn btn-outline">Bekijk festivals →</a>
+    </div></div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="split">
+    <div class="split-photo"><img src="https://images.unsplash.com/photo-1535958636474-b021ee887b13?w=900&q=80" alt="Bier proeven review"></div>
+    <div class="split-text"><div class="split-text-inner reveal">
+      <span class="tag">Reviews</span><h2>Biertesten &<br>eerlijke reviews</h2>
+      <p>Niet elk bier is hetzelfde. Onze biertesten helpen je kiezen op smaak, geur, balans en originaliteit.</p>
+      <ul class="checks"><li>Experts + gastproevers</li><li>Verrassende ontdekkingen elke maand</li><li>Onafhankelijk, nooit gesponsord</li></ul>
+      <a class="btn btn-amber">Lees reviews →</a>
+    </div></div>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="bg"><img src="https://images.unsplash.com/photo-1575037614876-c38a4c44f5b8?w=1600&q=80" alt="Festival sfeer"></div>
+  <div class="inner"><h2>Transparant. Altijd.</h2><p>Bier.nl is 100% gratis. Wij verdienen een kleine commissie via affiliate-links — dit beïnvloedt nooit onze reviews.</p><a class="btn btn-white" onclick="to('how')">Meer over ons model →</a></div>
+</section>
+
+<section class="section section-navy">
+  <div class="container">
+    <div class="stats-row reveal">
+      <div class="stat"><div class="num">500+</div><div class="lab">Aanbiedingen</div></div>
+      <div class="stat"><div class="num">120+</div><div class="lab">Biertesten</div></div>
+      <div class="stat"><div class="num">50+</div><div class="lab">Festivals</div></div>
+      <div class="stat"><div class="num">25K</div><div class="lab">Bierliefhebbers</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="blog-sec">
+  <div class="container">
+    <div class="sec-head reveal"><span class="tag">Blog</span><h2>Vers van de tap</h2><p>Nieuws, achtergronden en verhalen uit de wereld van bier.</p></div>
+    <div class="blog-grid">
+      <div class="blog-card reveal d1" onclick="art('fest')"><div class="blog-card-img"><img src="https://images.unsplash.com/photo-1528823872057-9c018a7a7553?w=800&q=80" alt="Bierfestival sfeer"></div><div class="blog-card-body"><span class="tag">Festivals</span><h3>De leukste bierfestivals van het najaar 2025</h3><p>Van het Craft Beer Festival tot lokale brouwerijdagen.</p><div class="blog-card-meta"><span>15 sep 2025</span><span>·</span><span>5 min</span></div></div></div>
+      <div class="blog-card reveal d2" onclick="art('utrecht')"><div class="blog-card-img"><img src="https://images.unsplash.com/photo-1559526324-593bc073d938?w=800&q=80" alt="Craftbier brouwerij"></div><div class="blog-card-body"><span class="tag">Craftbier</span><h3>Utrechts craftbier: lokaal en verrassend goed</h3><p>Utrecht bruist van de ambachtelijke brouwers.</p><div class="blog-card-meta"><span>8 sep 2025</span><span>·</span><span>4 min</span></div></div></div>
+      <div class="blog-card reveal d3" onclick="art('bok')"><div class="blog-card-img"><img src="https://images.unsplash.com/photo-1523567830207-96731740fa71?w=800&q=80" alt="Herfstbok donker bier"></div><div class="blog-card-body"><span class="tag">Seizoensbier</span><h3>Herfstbok: waarom dit bier elk najaar speciaal smaakt</h3><p>Alles over het beroemdste seizoensbier.</p><div class="blog-card-meta"><span>1 sep 2025</span><span>·</span><span>6 min</span></div></div></div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem"><a class="btn btn-outline" onclick="go('blog')">Alle artikelen →</a></div>
+  </div>
+</section>
+
+<section class="section section-cream">
+  <div class="container">
+    <div class="nl-box reveal">
+      <div class="left"><h2>Blijf op de hoogte</h2><p>Ontvang de beste deals, nieuwe reviews en festivals in je inbox.</p></div>
+      <div class="right"><form class="nl-form" onsubmit="event.preventDefault();this.innerHTML='<p style=\'color:var(--amber-light);font-weight:600;font-size:1.1rem\'>🍺 Je bent aangemeld!</p>'"><input type="email" placeholder="Jouw e-mailadres" required><button type="submit" class="btn btn-amber">Go</button></form></div>
+    </div>
+  </div>
+</section>
+
+<div class="photo-mosaic">
+  <img src="https://images.unsplash.com/photo-1566633806327-68e152aaf26d?w=600&q=80" alt="Bier brouwerij">
+  <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=600&q=80" alt="Bierglas close up">
+  <img src="https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?w=600&q=80" alt="Bier en gezelligheid">
+</div>
+
+<section class="section" id="faq">
+  <div class="container">
+    <div class="sec-head reveal"><span class="tag">FAQ</span><h2>Veelgestelde vragen</h2></div>
+    <div class="faq-list reveal">
+      <div class="faq-item"><button class="faq-q"><span>Wat is Bier.nl precies?</span><em class="arr">▼</em></button><div class="faq-a"><p>Bier.nl is hét platform voor bierliefhebbers. We verzamelen de beste aanbiedingen, delen eerlijke reviews, tonen festivals en publiceren blogs.</p></div></div>
+      <div class="faq-item"><button class="faq-q"><span>Kan ik via Bier.nl bier kopen?</span><em class="arr">▼</em></button><div class="faq-a"><p>Je koopt niet bij ons maar via onze affiliate-partners. Wij tonen de aanbiedingen, jij kiest waar je bestelt.</p></div></div>
+      <div class="faq-item"><button class="faq-q"><span>Hoe verdient Bier.nl geld?</span><em class="arr">▼</em></button><div class="faq-a"><p>Via een kleine commissie op affiliate-links. Dit beïnvloedt nooit onze reviews. Het platform is 100% gratis.</p></div></div>
+      <div class="faq-item"><button class="faq-q"><span>Doen jullie biertesten?</span><em class="arr">▼</em></button><div class="faq-a"><p>Ja! Onze redactie en gastproevers beoordelen regelmatig bieren op smaak, geur, balans en originaliteit.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-cream" id="contact">
+  <div class="container">
+    <div class="sec-head reveal"><span class="tag">Contact</span><h2>Laten we praten</h2><p>Vragen, samenwerkingen of een biertip? Stuur ons een bericht!</p></div>
+    <form class="contact-form reveal" onsubmit="event.preventDefault();this.innerHTML='<div style=\'text-align:center;padding:2rem\'><p style=\'font-size:2.5rem;margin-bottom:.5rem\'>🍻</p><h3 style=\'color:var(--navy)\'>Verzonden!</h3><p style=\'color:var(--text-light)\'>We melden ons zo snel mogelijk.</p></div>'">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem"><div class="fg"><label>Naam</label><input type="text" placeholder="Jouw naam" required></div><div class="fg"><label>E-mail</label><input type="email" placeholder="je@email.nl" required></div></div>
+      <div class="fg"><label>Bericht</label><textarea placeholder="Vertel ons wat je denkt..." required></textarea></div>
+      <button type="submit" class="btn btn-amber" style="width:100%;justify-content:center">Verstuur bericht →</button>
+    </form>
+  </div>
+</section>
+</div>
+
+<div class="page" id="page-blog">
+  <section class="page-hero"><div class="container"><h1>Blog</h1><p>Verhalen, gidsen en nieuws uit de wereld van bier.</p></div></section>
+  <section class="section"><div class="container"><div class="blog-grid">
+    <div class="blog-card reveal d1" onclick="art('fest')"><div class="blog-card-img"><img src="https://images.unsplash.com/photo-1528823872057-9c018a7a7553?w=800&q=80" alt="Bierfestival sfeer"></div><div class="blog-card-body"><span class="tag">Festivals</span><h3>De leukste bierfestivals van het najaar 2025</h3><p>De events die je niet wilt missen.</p><div class="blog-card-meta"><span>15 sep 2025</span><span>·</span><span>5 min</span></div></div></div>
+    <div class="blog-card reveal d2" onclick="art('utrecht')"><div class="blog-card-img"><img src="https://images.unsplash.com/photo-1559526324-593bc073d938?w=800&q=80" alt="Craftbier brouwerij"></div><div class="blog-card-body"><span class="tag">Craftbier</span><h3>Utrechts craftbier: lokaal en verrassend goed</h3><p>De beste brouwerijen op een rij.</p><div class="blog-card-meta"><span>8 sep 2025</span><span>·</span><span>4 min</span></div></div></div>
+    <div class="blog-card reveal d3" onclick="art('bok')"><div class="blog-card-img"><img src="https://images.unsplash.com/photo-1523567830207-96731740fa71?w=800&q=80" alt="Herfstbok donker bier"></div><div class="blog-card-body"><span class="tag">Seizoensbier</span><h3>Herfstbok: waarom dit bier speciaal smaakt</h3><p>Nederlands beroemdste seizoensbier.</p><div class="blog-card-meta"><span>1 sep 2025</span><span>·</span><span>6 min</span></div></div></div>
+    <div class="blog-card reveal d1" onclick="art('ipa')"><div class="blog-card-img"><img src="https://images.unsplash.com/photo-1566633806327-68e152aaf26d?w=800&q=80" alt="IPA hop bier"></div><div class="blog-card-body"><span class="tag">Gids</span><h3>IPA voor beginners: alles wat je moet weten</h3><p>Van West Coast tot Hazy — een complete gids.</p><div class="blog-card-meta"><span>25 aug 2025</span><span>·</span><span>7 min</span></div></div></div>
+    <div class="blog-card reveal d2" onclick="art('kaas')"><div class="blog-card-img"><img src="https://images.unsplash.com/photo-1452195100486-9cc805987862?w=800&q=80" alt="Bier en kaas pairing"></div><div class="blog-card-body"><span class="tag">Pairing</span><h3>Bier en kaas: de ultieme NL-combinatie</h3><p>Vergeet wijn — deze combinatie is beter.</p><div class="blog-card-meta"><span>18 aug 2025</span><span>·</span><span>5 min</span></div></div></div>
+    <div class="blog-card reveal d3" onclick="art('brouw')"><div class="blog-card-img"><img src="https://images.unsplash.com/photo-1581092335397-9583eb92d232?w=800&q=80" alt="Thuisbrouwen DIY"></div><div class="blog-card-body"><span class="tag">DIY</span><h3>Thuisbrouwen: begin met je eigen bier</h3><p>Vandaag je eerste batch zetten.</p><div class="blog-card-meta"><span>10 aug 2025</span><span>·</span><span>8 min</span></div></div></div>
+  </div></div></section>
+</div>
+
+<div class="page" id="page-article">
+  <article>
+    <div class="art-hero"><div class="container"><span class="tag" id="aTag"></span><h1 id="aTitle"></h1><p class="art-meta" id="aMeta"></p></div></div>
+    <div class="art-img"><img id="aImg" src="" alt=""></div>
+    <div class="art-body container" id="aBody"></div>
+    <div class="container" style="padding-bottom:4rem;max-width:700px"><a class="btn btn-outline btn-sm" onclick="go('blog')">← Terug naar blog</a></div>
+  </article>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="ft-grid">
+      <div class="ft-brand"><a class="nav-logo" href="#" onclick="go('home');return false" style="text-decoration:none"><span class="dot"></span><span>bier<em>.nl</em></span></a><p>Dé plek voor bierliefhebbers in Nederland. Aanbiedingen, reviews, festivals en meer.</p></div>
+      <div class="ft-col"><h4>Menu</h4><ul><li><a onclick="go('home')">Home</a></li><li><a onclick="to('deals')">Aanbiedingen</a></li><li><a onclick="to('events')">Festivals</a></li><li><a onclick="go('blog')">Blog</a></li></ul></div>
+      <div class="ft-col"><h4>Over ons</h4><ul><li><a onclick="to('about')">Over Bier.nl</a></li><li><a onclick="to('how')">Hoe werkt het</a></li><li><a onclick="to('contact')">Contact</a></li><li><a href="#">Privacy Policy</a></li></ul></div>
+      <div class="ft-col"><h4>Social</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li><li><a href="#">TikTok</a></li><li><a href="#">X / Twitter</a></li></ul></div>
+    </div>
+    <div class="ft-bottom"><p>&copy; 2026 bier.nl — alle rechten voorbehouden</p><p>Gemaakt met 🍺 in Nederland</p></div>
+  </div>
+</footer>
+
+<script>
+const A={
+fest:{tag:'Festivals',title:'De leukste bierfestivals van het najaar 2025',meta:'15 september 2025 · 5 min · Bier.nl redactie',img:'https://images.unsplash.com/photo-1528823872057-9c018a7a7553?w=1200&q=80',body:'<p>Het najaar is hét seizoen voor bierliefhebbers. De temperatuur daalt, de bokbieren verschijnen en overal worden festivals georganiseerd.</p><h2>Amsterdam Craft Beer Festival</h2><p>Inmiddels een van de grootste speciaalbierevents van Nederland. Meer dan 50 brouwerijen presenteren hun nieuwste creaties — van experimentele sour ales tot klassieke dubbels.</p><p>Locatie: Westergas, Amsterdam. Data: 10-11 oktober 2025.</p><h2>Borefts Beer Festival — Bodegraven</h2><p>Georganiseerd door Brouwerij de Molen, een must voor de bierkenner. Focus op kwaliteit: zeldzame brouwsels en exclusieve collaborations.</p><blockquote>"Het Borefts festival is waar de echte bierinnovatie plaatsvindt."</blockquote><h2>PINT Bokbierfestival</h2><p>Het traditionele begin van het bokbierseizoen. Tientallen brouwerijen presenteren hun najaarsbokken en winterbokken.</p><h2>Tips</h2><ul><li>Koop tickets vooraf</li><li>Begin met lichtere bieren</li><li>Gebruik het OV</li><li>Eet tussendoor</li></ul><p>Proost!</p>'},
+utrecht:{tag:'Craftbier',title:'Utrechts craftbier: lokaal, creatief en verrassend goed',meta:'8 september 2025 · 4 min · Bier.nl redactie',img:'https://images.unsplash.com/photo-1559526324-593bc073d938?w=1200&q=80',body:'<p>Utrecht heeft een bloeiende craftbierscene. Van microbrouwerijen in oude industriepanden tot proeverijen langs de Oudegracht.</p><h2>De Utrechtse bierrevolutie</h2><p>Meer dan tien ambachtelijke brouwerijen, elk met eigen karakter.</p><h3>Brouwerij Maximus</h3><p>Gevestigd op Fort de Bilt. Van blonde ales tot barrel-aged stouts.</p><h3>Oproer</h3><p>Brouwerij en café aan de Ledig Erf. Bekend om creatieve brouwsels. Hun 24/7 IPA is een lokale favoriet.</p><h3>De Leckere</h3><p>Biologische ingrediënten en duurzaamheid.</p><blockquote>"Utrecht bewijst dat je geen grote stad hoeft te zijn om een wereldklasse bierscene te hebben."</blockquote><p>Plan een rondje langs de brouwerijen!</p>'},
+bok:{tag:'Seizoensbier',title:'Herfstbok: waarom dit bier elk najaar weer speciaal smaakt',meta:'1 september 2025 · 6 min · Bier.nl redactie',img:'https://images.unsplash.com/photo-1523567830207-96731740fa71?w=1200&q=80',body:'<p>Zodra de bladeren verkleuren weet elke bierliefhebber: het bokbierseizoen is aangebroken.</p><h2>De geschiedenis</h2><p>Het woord "bok" stamt uit Einbeck. "Einbeck" werd in Beiers dialect "ein Bock".</p><h2>Wat maakt het anders?</h2><p>Herfstbok is zwaarder (6-7,5%), met karamel, toffee en noten. Kleur van diep amber tot donkerbruin.</p><blockquote>"Bokbier is meer dan een bierstijl — het is een seizoensbeleving."</blockquote><h2>Food pairing</h2><p>Matcht perfect met wildgerechten, gestoofd vlees en gerookte kazen. Proost op het najaar!</p>'},
+ipa:{tag:'Gids',title:'IPA voor beginners: alles wat je moet weten',meta:'25 augustus 2025 · 7 min · Bier.nl redactie',img:'https://images.unsplash.com/photo-1566633806327-68e152aaf26d?w=1200&q=80',body:'<p>IPA — drie letters die de bierwereld op zijn kop zetten.</p><h2>Wat betekent IPA?</h2><p>India Pale Ale. Britse brouwers voegden extra hop toe zodat bier de zeereis naar India overleefde.</p><h2>De stijlen</h2><h3>West Coast IPA</h3><p>Helder, droog, uitgesproken bitter. Dennen en citrus.</p><h3>New England IPA</h3><p>Troebel, sappig, tropisch fruit: mango, passievrucht, sinaasappel.</p><h3>Session IPA</h3><p>Alle hopsmaak met lager alcohol (4-5%).</p><h3>Double IPA</h3><p>Meer hop, meer mout, meer alcohol (8-10%+).</p><blockquote>"De beste IPA is degene die jij lekker vindt."</blockquote>'},
+kaas:{tag:'Pairing',title:'Bier en kaas: de ultieme Nederlandse combinatie',meta:'18 augustus 2025 · 5 min · Bier.nl redactie',img:'https://images.unsplash.com/photo-1452195100486-9cc805987862?w=1200&q=80',body:'<p>Nederland staat bekend om kaas én bier. De juiste combinatie levert een smaakexplosie op.</p><h2>Waarom het matcht</h2><p>Beide danken hun smaken aan fermentatie. Koolzuur biedt verfrissend contrast met vettigheid.</p><h2>Vijf combinaties</h2><h3>Jonge Gouda + Witbier</h3><p>Zachte kaas met kruidig witbier.</p><h3>Belegen Gouda + Dubbel</h3><p>Karamel en noten gespiegeld door rijke moutsmaken.</p><h3>Blauwe kaas + Imperial Stout</h3><p>Ziltige scherpte verzacht door chocolade.</p><h3>Geitenkaas + Saison</h3><p>Frisse zure noot harmonieert met kruidige saison.</p><h3>Oude kaas + Barley Wine</h3><p>De meest intense combinatie.</p><blockquote>"Als twee producten het resultaat zijn van geduld en vakmanschap, kun je ze bijna niet verkeerd combineren."</blockquote>'},
+brouw:{tag:'DIY',title:'Thuisbrouwen: zo begin je met je eigen bier',meta:'10 augustus 2025 · 8 min · Bier.nl redactie',img:'https://images.unsplash.com/photo-1581092335397-9583eb92d232?w=1200&q=80',body:'<p>Er is iets magisch aan zelfgebrouwen bier.</p><h2>De vier ingrediënten</h2><p>Water, mout, hop en gist — met deze vier maak je duizenden bierstijlen.</p><h2>Je eerste brouwdag</h2><h3>1. Hygiëne</h3><p>Alles moet schoon zijn. Bacteriën zijn de vijand.</p><h3>2. Maischen</h3><p>Meng mout met warm water (66°C). Na een uur filter je de "wort".</p><h3>3. Koken + hop</h3><p>Vroege hop = bitterheid, late hop = aroma.</p><h3>4. Gisting</h3><p>Afgekoelde wort + gist. Wacht 1-2 weken.</p><h3>5. Bottelen</h3><p>Flessen met suiker. Na 2 weken conditionering: klaar!</p><blockquote>"Je eerste zelfgebrouwen bier zal niet perfect zijn. Maar het zal wel het lekkerste bier zijn dat je ooit dronk."</blockquote>'}
+};
+function go(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('on'));const l=document.querySelector('.nav-links a[data-p="'+p+'"]');if(l)l.classList.add('on');document.getElementById('navMenu').classList.remove('open');document.getElementById('burger').classList.remove('open');setTimeout(obs,150)}
+function to(id){go('home');setTimeout(()=>{const e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},200)}
+function art(k){const a=A[k];if(!a)return;document.getElementById('aTag').textContent=a.tag;document.getElementById('aTitle').textContent=a.title;document.getElementById('aMeta').textContent=a.meta;document.getElementById('aImg').src=a.img;document.getElementById('aBody').innerHTML=a.body;go('article')}
+window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('solid',scrollY>60));
+const B=document.getElementById('burger'),M=document.getElementById('navMenu');
+B.addEventListener('click',()=>{B.classList.toggle('open');M.classList.toggle('open')});
+M.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{B.classList.remove('open');M.classList.remove('open')}));
+document.querySelectorAll('.faq-item').forEach(i=>{i.querySelector('.faq-q').addEventListener('click',()=>{const o=i.classList.contains('open');document.querySelectorAll('.faq-item').forEach(x=>x.classList.remove('open'));if(!o)i.classList.add('open')})});
+function obs(){const els=document.querySelectorAll('.reveal:not(.vis)');if(!els.length)return;const o=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');o.unobserve(x.target)}})},{threshold:.1});els.forEach(e=>o.observe(e))}
+obs();
+</script>
+</body>
+</html>
